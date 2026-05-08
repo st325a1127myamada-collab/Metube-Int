@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- ===== META: 基本設定 ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- ===== SEO: meta基本設定 ===== -->
+  <title>Metube Int</title>
+  <meta name="description" content="Metubeは、クリエイターと視聴者がつながる次世代の動画共有プラットフォームです。高画質な動画投稿、直感的なタイムライン、充実したチャンネル管理機能で、あなたの創造性を世界中に届けましょう。">
+  <meta name="keywords" content="動画共有, Metube, 動画投稿, クリエイター, ライブ配信, タイムライン, チャンネル管理">
+  <meta name="author" content="Metube Team">
+  <link rel="canonical" href="https://metube.example.com/">
+
+  <!-- ===== SEO: OGP (SNS共有用) ===== -->
+  <meta property="og:title" content="Metube - 次世代の動画共有プラットフォーム">
+  <meta property="og:description" content="あなたの動画を世界へ。Metubeで動画投稿の新しい体験を始めましょう。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metube.example.com/">
+  <meta property="og:image" content="https://muraimuneaki.net/urayama/images/rec/72.jpg">
+  <meta property="og:site_name" content="Metube">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- ===== SEO: 構造化データ (JSON-LD) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Metube",
+    "url": "https://metube.example.com/",
+    "description": "次世代の動画共有プラットフォーム"
+  }
+  </script>
+
+  <!-- ===== STYLE: CSS変数定義 ===== -->
+  <style>
+    :root {
+      --primary-color: #1e88e5;
+      --primary-dark: #1565c0;
+      --secondary-color: #00acc1;
+      --dark-blue: #1a2b3c;
+      --text-main: #4a6580;
+      --bg-body: #f4f8fc;
+      --bg-section-alt: #e8f4fd;
+      --white: #ffffff;
+      --shadow: 0 4px 20px rgba(30, 136, 229, 0.15);
+      --radius: 8px;
+    }
+
+    /* ===== STYLE: リセット・共通 ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Helvetica Neue', Arial, 'Yu Gothic', sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { color: var(--dark-blue); margin-bottom: 1.5rem; }
+    a { text-decoration: none; color: inherit; transition: opacity 0.3s; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; border-radius: var(--radius); padding: 12px 24px; font-weight: bold; transition: 0.3s; }
+    .btn-primary { background: var(--primary-color); color: var(--white); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-nav { background: var(--secondary-color); color: var(--white); padding: 8px 20px; border-radius: 20px; }
+
+    /* ===== STYLE: ナビゲーション ===== */
+    header { background: var(--white); padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.5rem; color: var(--primary-color); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .hamburger { display: none; cursor: pointer; font-size: 24px; color: var(--dark-blue); }
+
+    /* ===== STYLE: ヒーローセクション ===== */
+    .hero { 
+      position: relative;
+      background: linear-gradient(135deg, rgba(21, 101, 192, 0.9), rgba(30, 136, 229, 0.9)), url('https://muraimuneaki.net/urayama/images/rec/72.jpg');
+      background-size: cover;
+      background-position: center;
+      color: var(--white); 
+      padding: 160px 20px; 
+      text-align: center; 
+    }
+    .hero h1 { color: var(--white); font-size: 3rem; margin-bottom: 20px; }
+    .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; max-width: 700px; margin: 0 auto 30px auto; }
+
+    /* ===== STYLE: 各セクション共通 ===== */
+    section { padding: 80px 20px; background-color: var(--white); }
+    section.bg-alt { background-color: var(--bg-section-alt); }
+    h2 { text-align: center; font-size: 2rem; margin-bottom: 50px; }
+
+    /* ===== STYLE: カード・グリッド ===== */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .card { background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform 0.3s; border: 1px solid rgba(30, 136, 229, 0.1); }
+    .card:hover { transform: translateY(-5px); }
+
+    /* ===== STYLE: フォーム ===== */
+    .form-group { margin-bottom: 20px; }
+    input, textarea { width: 100%; padding: 12px; border: 1px solid #ccd; border-radius: var(--radius); font-size: 1rem; }
+
+    /* ===== STYLE: フッター ===== */
+    footer { background: var(--dark-blue); color: #fff; padding: 60px 20px; text-align: center; }
+
+    /* ===== STYLE: アニメーション ===== */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+    .fade-in.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== STYLE: レスポンシブ (タブレット) ===== */
+    @media (max-width: 1023px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ===== STYLE: レスポンシブ (スマホ) ===== */
+    @media (max-width: 767px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; border-top: 1px solid #eee; text-align: center; }
+      .nav-links.active { display: flex; }
+      .hamburger { display: block; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== SECTION: ナビゲーションバー ===== -->
+  <header>
+    <div class="container nav-inner">
+      <div class="logo">Metube</div>
+      <nav>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+        <ul class="nav-links">
+          <li><a href="#about">概要</a></li>
+          <li><a href="#features">特徴</a></li>
+          <li><a href="#content">サービス</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+          <li><a href="#" class="btn-nav">ログイン</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== SECTION: ヒーロー ===== -->
+  <section class="hero">
+    <div class="container">
+      <h1>あなたの創造性を、世界へ。</h1>
+      <p>Metubeは次世代の動画共有プラットフォーム。高画質、高速ストリーミング、そしてクリエイターが輝くための直感的なツールを提供します。</p>
+      <button class="btn-primary" style="background: var(--secondary-color); font-size: 1.1rem; padding: 15px 40px;">今すぐ動画を投稿する</button>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: About / 概要 ===== -->
+  <section id="about">
+    <div class="container">
+      <h2>Metubeとは</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto;">Metubeは、世界中のクリエイターが自身のアイディアを自由に表現するための動画共有プラットフォームです。私たちは単なる動画投稿サイトではなく、クリエイターが視聴者と深くつながり、コミュニティを形成できる場所を目指しています。最新のエンコーディング技術により、あらゆるデバイスで最高の視聴体験を提供します。</p>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: 特徴・強み ===== -->
+  <section id="features" class="bg-alt">
+    <div class="container">
+      <h2>なぜMetubeが選ばれるのか</h2>
+      <div class="grid">
+        <div class="card fade-in">
+          <h3>高速レンダリング</h3>
+          <p>独自の圧縮技術により、高画質を維持したまま、わずか数秒で動画を世界中に配信可能です。</p>
+        </div>
+        <div class="card fade-in">
+          <h3>直感的な管理機能</h3>
+          <p>MyVideo機能や履歴管理など、クリエイターが自分のチャンネルを効率的に運用できるダッシュボードを搭載。</p>
+        </div>
+        <div class="card fade-in">
+          <h3>セキュアな環境</h3>
+          <p>著作権保護機能と強力なスパムフィルターにより、クリエイターの知的財産を守ります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: サービス・コンテンツ詳細 ===== -->
+  <section id="content">
+    <div class="container">
+      <h2>注目の動画カテゴリー</h2>
+      <div class="grid">
+        <div class="card"><h3>最新トレンド</h3><p>今最も話題の動画をピックアップ。</p></div>
+        <div class="card"><h3>教育・ラーニング</h3><p>専門家による高品質な講義動画。</p></div>
+        <div class="card"><h3>エンタメ</h3><p>バラエティ豊かなコンテンツ。</p></div>
+        <div class="card"><h3>ゲーム実況</h3><p>ライブ配信で熱狂を共有。</p></div>
+        <div class="card"><h3>ミュージック</h3><p>世界中のアーティストと繋がる。</p></div>
+        <div class="card"><h3>ライフスタイル</h3><p>暮らしを豊かにするヒント。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: お問い合わせフォーム ===== -->
+  <section id="contact" class="bg-alt">
+    <div class="container" style="max-width: 600px;">
+      <h2>お問い合わせ</h2>
+      <form id="contactForm">
+        <div class="form-group"><input type="text" placeholder="お名前" required></div>
+        <div class="form-group"><input type="email" placeholder="メールアドレス" required></div>
+        <div class="form-group"><textarea rows="5" placeholder="お問い合わせ内容"></textarea></div>
+        <button type="submit" class="btn-primary" style="width: 100%;">送信する</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: フッター ===== -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 Metube Inc. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== JS: ハンバーガーメニュー 　なにこれ=====
+    function toggleMenu() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    }
+
+    // ===== JS: スクロールアニメーション =====
+    window.addEventListener('scroll', () => {
+      const elements = document.querySelectorAll('.fade-in');
+      elements.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+          el.classList.add('is-visible');
+        }
+      });
+    });
+
+    // ===== JS: フォーム送信処理 =====
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('送信が完了しました。はい。');
+    });
+
+    // ===== JS: スムーススクロール =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          document.querySelector('.nav-links').classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
